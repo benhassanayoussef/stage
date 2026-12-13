@@ -1,0 +1,218 @@
+.agentedit-page {
+  --ink: #14161a;
+  --paper: #efede6;
+  --accent: #3e6b4f;
+  --signal: #d6453d;
+  --hairline: #d6d2c6;
+  --muted: #6b6862;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.agentedit-page *,
+.agentedit-page *::before,
+.agentedit-page *::after {
+  box-sizing: border-box;
+}
+
+.agentedit-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 0 1.25rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.agentedit-eyebrow {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.agentedit-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.agentedit-sub {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.agentedit-back {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.agentedit-back:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.agentedit-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.agentedit-message {
+  max-width: 1100px;
+  margin: 1.25rem auto;
+  border: 1px dashed var(--hairline);
+  border-radius: 4px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.agentedit-message p {
+  margin: 0 0 0.9rem;
+}
+
+.agentedit-message-error {
+  border-color: var(--signal);
+}
+
+.agentedit-message-error p {
+  color: var(--signal);
+}
+
+.agentedit-action {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--accent);
+  border: 0;
+  border-radius: 3px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+
+.agentedit-action:hover {
+  background: #2f5740;
+}
+
+.agentedit-card {
+  max-width: 1100px;
+  margin: 1.25rem auto 0;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--paper);
+  padding: 1.25rem 1.5rem;
+}
+
+.agentedit-card-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.agentedit-notice {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.agentedit-notice-ok {
+  color: var(--accent);
+  background: #e8f5ee;
+}
+
+.agentedit-notice-err {
+  color: var(--signal);
+  background: #fdecea;
+}
+
+.agentedit-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.agentedit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.agentedit-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.agentedit-input {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 0.55rem 0.7rem;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.agentedit-input:focus {
+  border-color: var(--accent);
+  background: #fffdf6;
+}
+
+.agentedit-readonly {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.55rem 0;
+}
+
+@media (max-width: 720px) {
+  .agentedit-page {
+    padding: 1rem;
+  }
+
+  .agentedit-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
